@@ -1,0 +1,22 @@
+# Core dependencies
+numpy>=1.21.0
+torch>=1.12.0
+gymnasium>=0.28.0
+
+# Grid2Op for power system simulation
+grid2op>=1.9.0
+lightsim2grid>=0.7.0
+
+# Reinforcement Learning
+stable-baselines3>=2.0.0
+tensorboard>=2.12.0
+
+# Utilities
+pyyaml>=6.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# For reproducibility
+python-dotenv>=1.0.0

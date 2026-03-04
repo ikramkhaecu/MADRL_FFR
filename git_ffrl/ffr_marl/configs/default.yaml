@@ -1,0 +1,66 @@
+# =============================================================================
+# FFR-MARL Training Configuration
+# Matches Table 2 in the manuscript (SEGAN-D-25-02876R1)
+# =============================================================================
+
+# Experiment
+experiment_name: "ffr_marl_ieee118"
+seeds: [0, 1, 2, 3, 4]   # N=5 independent seeds
+
+# Environment
+env:
+  dt: 0.1                    # Time step (seconds)
+  episode_length: 1000       # Steps per episode
+  f_nom: 50.0                # Nominal frequency (Hz)
+  f_nadir_threshold: 49.85   # IEEE 2800-2022 success threshold (Hz)
+  ibr_penetration: 0.80      # 80% IBR penetration
+  n_gfmi_buses: 16           # Number of GFMI bus locations
+  comm_latency: 0.05         # Communication latency (s) - 50ms fibre
+  ffr_dt_max: 1.0            # Max FFR response window (s)
+  random_disturbances: false  # Use scheduled disturbances
+
+# Algorithms to train
+algorithms:
+  - ippo
+  - maa2c
+  - mappo
+  - freqmappo
+
+# Architectures to evaluate
+architectures:
+  - gru
+  - lstm
+
+# Agent / training hyperparameters (Table 2)
+agent:
+  hidden_dims: [128, 256]     # Hidden layer: 128-256
+  lr: 0.0005                  # Learning rate
+  gamma: 0.995                # Discount factor
+  gae_lambda: 0.99            # GAE lambda / entropy regularisation
+  clip_ratio: 0.3             # Clipping value (delta)
+  entropy_coef: 0.01          # Entropy coefficient
+  buffer_size: 2048           # Rollout buffer size
+  batch_size: 16              # Batch size (16 episodes)
+  n_epochs: 10                # PPO update epochs
+  max_grad_norm: 0.5          # Gradient clipping norm
+  share_actor: true           # Group policy sharing
+
+# Training
+total_steps: 1000000          # 10^6 training steps
+log_interval: 1000
+eval_interval: 5000
+eval_episodes: 20
+
+# FreqMAPPO-specific
+freqmappo:
+  freq_weight_eta: 2.0        # Frequency weight amplification
+  f_max_dev: 0.5              # Max frequency deviation for weighting
+  adaptive_lr: true           # Adaptive learning rate
+  priority_replay: true       # Priority sampling for disturbance events
+  disturbance_threshold: 0.1  # Hz deviation to flag disturbance
+  priority_ratio: 0.7         # Fraction from disturbance events
+
+# Output
+results_dir: "results"
+save_checkpoints: true
+generate_figures: true
